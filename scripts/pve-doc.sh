@@ -23,10 +23,17 @@ lsblk --nodeps -o name,serial,size
 printf "\nListing drive bays and mount points...\n"
 ls -la /dev/disk/by-path/*0
 
+# Storage
 printf "\nListing zfs pools...\n"
 zpool status
 
-# chrony
+printf "\nListing Proxmox Storages...\n"
+pvesm status
 
+# chrony
 printf "\nAttempting Chrony Step...\n"
 chronyc makestep
+
+# VMs/Containers
+printf "\nListing Configured VMs...\n"
+qm list
