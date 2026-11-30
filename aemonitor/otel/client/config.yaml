@@ -76,6 +76,7 @@ exporters:
       initial_interval: 10s
       max_interval: 300s
       max_elapsed_time: 1h
+      # it might make sense to increase this further to avoid dropping data, but might also be unnessecary because of file storage
 extensions:
   file_storage:
     directory: ./queue
