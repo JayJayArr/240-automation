@@ -22,9 +22,6 @@ processors:
     check_interval: 1s
     limit_mib: 1024
     spike_limit_mib: 128
-  batch:
-    timeout: 10s
-    send_batch_size: 8192
 exporters:
   # Loki 3.x native OTLP log ingestion. The exporter appends /v1/logs.
   otlp_http/loki:
@@ -37,6 +34,8 @@ exporters:
     sending_queue:
       queue_size: 10000
       storage: file_storage/loki
+      batch:
+        enabled: true
   # Prometheus must have --web.enable-otlp-receiver enabled, see compose.yaml
   otlp_http/prometheus:
     endpoint: ${env:PROMETHEUS_OTLP_ENDPOINT}
@@ -52,6 +51,8 @@ exporters:
     sending_queue:
       queue_size: 10000
       storage: file_storage/prometheus
+      batch:
+        enabled: true
   # Tempo OTLP/gRPC endpoint.
   otlp_grpc/tempo:
     endpoint: ${env:TEMPO_OTLP_GRPC_ENDPOINT}
@@ -67,6 +68,8 @@ exporters:
       # num_consumers: 5 # default is 10
       queue_size: 10000
       storage: file_storage/tempo
+      batch:
+        enabled: true
 extensions:
   file_storage/loki:
     directory: /var/lib/otelcol/file_storage/loki
@@ -85,15 +88,15 @@ service:
   pipelines:
     traces:
       receivers: [otlp/grpc]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter]
       exporters: [otlp_grpc/tempo]
     metrics:
       receivers: [otlp/grpc]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter]
       exporters: [otlp_http/prometheus]
     logs:
       receivers: [otlp/grpc]
-      processors: [memory_limiter, batch]
+      processors: [memory_limiter]
       exporters: [otlp_http/loki]
   telemetry:
     metrics:
