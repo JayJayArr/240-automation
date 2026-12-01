@@ -55,8 +55,6 @@ processors:
       - set(datapoint.attributes["tenant_id"], "undefined")
       - set(datapoint.attributes["environment"], "undefined"
       - set(datapoint.attributes["host.name"], "undefined")
-  batch:
-    timeout: 60s
 exporters:
   otlp_grpc:
     endpoint: 10.10.240.11:4317
@@ -71,6 +69,8 @@ exporters:
     sending_queue:
       storage: file_storage
       queue_size: 10000
+      batch:
+        enabled: true
     retry_on_failure:
       enabled: true
       initial_interval: 10s
@@ -90,7 +90,6 @@ service:
         - memory_limiter
         - resource_detection/system
         - transform
-        - batch
       exporters: [otlp_grpc]
     metrics:
       receivers: [otlp, host_metrics]
@@ -98,7 +97,6 @@ service:
         - memory_limiter
         - resource_detection/system
         - transform
-        - batch
       exporters: [otlp_grpc]
     logs:
       receivers: [otlp, windows_event_log]
@@ -106,5 +104,4 @@ service:
         - memory_limiter
         - resource_detection/system
         - transform
-        - batch
       exporters: [otlp_grpc]
