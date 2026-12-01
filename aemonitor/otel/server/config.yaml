@@ -83,10 +83,10 @@ extensions:
 service:
   extensions: [file_storage/loki, file_storage/tempo, file_storage/prometheus]
   pipelines:
-    # traces:
-    #   receivers: [otlp/grpc]
-    #   processors: [memory_limiter, batch]
-    #   exporters: [otlp_grpc/tempo]
+    traces:
+      receivers: [otlp/grpc]
+      processors: [memory_limiter, batch]
+      exporters: [otlp_grpc/tempo]
     metrics:
       receivers: [otlp/grpc]
       processors: [memory_limiter, batch]
