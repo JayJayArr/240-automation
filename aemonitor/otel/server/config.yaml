@@ -94,10 +94,10 @@ service:
       receivers: [otlp/grpc]
       processors: [memory_limiter]
       exporters: [otlp_http/prometheus]
-      # logs:
-      #   receivers: [otlp/grpc]
-      #   processors: [memory_limiter]
-      #   exporters: [otlp_http/loki]
+    logs:
+      receivers: [otlp/grpc]
+      processors: [memory_limiter]
+      exporters: [otlp_http/loki]
   telemetry:
     metrics:
       readers:
