@@ -13,7 +13,7 @@ services:
     environment:
       - BOOTIMUS_PROXY_DHCP_ENABLED=true
       - BOOTIMUS_WINDOWS_SMB_ENABLED=true
-      - BOOTIMUS_SERVER_ADDR=10.10.240.151
+      - BOOTIMUS_SERVER_ADDR=10.10.240.7
     volumes:
       - bootimus_data:/data
     network_mode: host
