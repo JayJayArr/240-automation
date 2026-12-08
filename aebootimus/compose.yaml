@@ -1,6 +1,7 @@
 services:
   bootimus:
     container_name: bootimus
+    restart: unless-stopped
     image: garybowers/bootimus:latest
     cap_add:
       - NET_BIND_SERVICE
