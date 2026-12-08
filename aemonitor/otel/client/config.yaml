@@ -62,6 +62,9 @@ exporters:
       ca_file: C:\Program Files\OpenTelemetry Collector\cert\root-ca.pem
       cert_file: C:\Program Files\OpenTelemetry Collector\cert\client.pem
       key_file: C:\Program Files\OpenTelemetry Collector\cert\client-key.pem
+      # ca_file: /etc/otelcol-contrib/cert/root-ca.pem
+      # cert_file: /etc/otelcol-contrib/cert/client.pem
+      # key_file: /etc/otelcol-contrib/cert/client-key.pem
       insecure: false
       # Use Self Signed Certificates
       insecure_skip_verify: true
@@ -80,6 +83,7 @@ exporters:
 extensions:
   file_storage:
     directory: ./queue
+    # directory: /var/otelcol-contrib/queue
     create_directory: true
 service:
   extensions: [file_storage]
