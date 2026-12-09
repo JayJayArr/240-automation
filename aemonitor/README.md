@@ -30,3 +30,12 @@ Further possible improvements:
 - Active Directory Inventory Receiver
 - cisco os receiver for switches
 - Chrony Receiver
+
+## Offboarding Servers:
+
+- Cert Revocation still pending
+- Remove existing metrics with
+
+```bash
+curl -X POST -g https://10.10.240.11:9090/api/v1/admin/tsdb/delete_series?match[]={host_name='AEMDT01.ae.int'} --ssl-revoke-best-effort
+```
