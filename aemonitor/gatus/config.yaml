@@ -40,9 +40,15 @@ endpoints:
     conditions:
       - "[STATUS] == 200"
       - "[CERTIFICATE_EXPIRATION] > 14d"
-  - name: MDT Service
+  - name: Bootimus File Storage
     group: CORE Services
-    url: tcp://AEMDT01:445
+    url: tcp://10.10.240.7:8080
+    interval: 60s
+    conditions:
+      - "[CONNECTED] == true"
+  - name: Bootimus Web UI
+    group: CORE Services
+    url: tcp://10.10.240.7:8081
     interval: 60s
     conditions:
       - "[CONNECTED] == true"
