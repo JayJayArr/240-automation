@@ -82,7 +82,7 @@ services:
     ports:
       - "4317:4317/tcp"
       - "4318:4318/tcp"
-      - "55679:55679/tcp"
+      # - "55679:55679/tcp"
     environment:
       LOKI_OTLP_ENDPOINT: ${LOKI_OTLP_ENDPOINT}
       PROMETHEUS_REMOTE_WRITE_ENDPOINT: ${PROMETHEUS_OTLP_ENDPOINT}
